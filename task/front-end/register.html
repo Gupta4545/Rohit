@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register</title>
+    <script src="/js/angular.min.js"></script>
+    <script src="/js/angularroute.js"></script>
+    <script src="/controllers/maincontroller.js"></script>
+    <style>
+        body {
+            justify-content: center;
+            background-color: lightsteelblue;
+
+        }
+
+        .logincontainer {
+            background-color: lightcoral;
+            color: black;
+            height: fit-content;
+            width: 400px;
+            margin-top: 15px;
+            margin-left: 35%;
+            border-radius: 8px;
+            padding-bottom: 5px;
+        }
+
+        h1 {
+            padding-left: 19%;
+            padding-top: 2px;
+        }
+
+        .inp_txt {
+            height: 22px;
+            border-radius: 5px;
+            width: 200px;
+        }
+
+        .btn_login {
+            height: 22px;
+            border-radius: 5px;
+            background-color: rgb(44, 65, 66);
+            color: white;
+            height: 28px;
+            width: 120px;
+            margin-bottom: 5px;
+        }
+
+        .btn_login:hover {
+            background-color: white;
+            color: black;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body ng-app="taskapp" ng-controller="firstcontroller">
+    <div class="logincontainer">
+        <h1><b>Task Manager</b></h1>
+        <div style="border: solid 2px black; height: 2px; width: 99%; background-color: black;"></div>
+        <div>
+            <span ng-show="regform.email.$touched && regform.uname.$Invalid && regform.uname.$dirty">
+                <p>This fileds are required</p>
+            </span>
+        </div>
+        <form method="POST" name="regform">
+            <div style="margin-left: 100px; margin-top: 5px;">
+                <div>
+                    <div><label for="username" pattern="/^[a-z ,.'-]+$/i">Name</label></div>
+                    <input class="inp_txt" type="text" ng-model="uname" required>
+                </div>
+                <div>
+                    <div><label for="username">Eamil</label></div>
+                    <input class="inp_txt" type="email" name="email" ng-model="email" required>
+                </div>
+                <div>
+                    <div><label for="username"
+                            pattern="/\(?([0-9]{3})\)?([ .-]?)([0-9]{3})\2([0-9]{4})/">Contact</label></div>
+                    <input class="inp_txt" maxlength="10" type="text" ng-model="contact">
+                </div>
+                <div>
+                    <div><label for="username">Address</label></div>
+                    <input class="inp_txt" type="text" ng-model="address">
+                </div>
+                <div>
+                    <div><label for="username">Password</label></div>
+                    <input class="inp_txt" type="password" ng-model="password">
+                </div>
+                <div>
+                    <div><label for="username">Conferm Password</label></div>
+                    <input class="inp_txt" type="password" ng-model="Confermpass">
+                </div>
+                <span ng-show="regform.uname.$pristine && regform.username.$invalid">
+                    The name is required.</span>
+                <div style="margin-top: 20px; margin-bottom: 5px;">
+                    <button class="btn_login"
+                        ng-click="adduser(uname,email,contact,address,password,Confermpass)">Register</button>
+                </div>
+                <div style="margin-top: 15px;">
+                    <label><a href="#!login"> Already Have an Accout..</a></label>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Task Manager
+    </title>
+    <script src="../Front-end/js/angular.min.js"></script>
+    <script type="text/javascript" src="../Front-end/js/angularroute.js"></script>
+    <script type="text/javascript" src="controllers/maincontroller.js">
+    </script>
+
+    <style>
+        body {
+            position: fixed;
+            background-color: lightsteelblue;
+            font-family: cursive;
+        }
+
+        .maincontainer {
+            height: 100%;
+            width: 100%;
+            background-color: white;
+        }
+
+        .container {
+            background-color: white;
+            height: fit-content;
+            width: 90%;
+            margin-top: 20px;
+            margin-left: 5%;
+            margin-right: 5%;
+            padding-bottom: 0.2px;
+            box-shadow: 10px 15px lightsalmon;
+            border-radius: 3px;
+        }
+
+        table {
+            background-color: white;
+            height: 100%;
+            border: none;
+            width: 96%;
+            margin-left: 2%;
+            margin-right: 2%;
+            margin-top: 2%;
+            margin-bottom: 2%;
+        }
+
+        td {
+            border: none;
+            border-bottom: solid 1px blue;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        th {
+            color: red;
+            background-color: lightblue;
+        }
+
+        .tbl_head {
+            background-color: rgb(53, 34, 34);
+            height: 35px;
+            border: none;
+            margin: 1px, 2px, 1px, 2px;
+            padding-top: 5px;
+
+            padding-left: 5px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            padding-right: 10px;
+            padding-bottom: 5px;
+        }
+
+        .serch_text {
+            height: 30px;
+            width: 45%;
+            margin-left: 12px;
+            border-radius: 5px;
+        }
+
+        .txt_add {
+            height: 25px;
+            margin-bottom: 2px;
+            width: 30%;
+            border-radius: 5px;
+        }
+
+        .txt_add:hover {
+            box-shadow: 2px 1px blue;
+
+        }
+
+        .btn-shwall {
+            background-color: red;
+            padding-inline: 2px;
+            color: blanchedalmond;
+            height: 30px;
+            width: 100px;
+            width: 100px;
+            border-radius: 8px;
+        }
+
+        .btn-shwall:hover {
+            background-color: blue;
+            color: blanchedalmond;
+            transform: scale(1.08);
+        }
+
+        .title-label {
+            color: black;
+            background-color: rgb(83, 83, 183);
+            margin-top: 10px;
+            font-size: 18px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            padding: 5px;
+        }
+
+        .div-block {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+
+<body ng-app="taskapp" ng-controller="firstcontroller">
+    <div>
+        <div class="container">
+            <div style="padding-bottom: 10px; padding-left: 20px;">
+                <labe style="color: red; font-size: 25px;"> <b>User Dashboard</b></labe>
+                <div style="background-color: black; height: 1px; width: 100%; margin-bottom: 10px;"></div>
+                <div class="div-block">
+                    <label class="title-label">Title</label><br>
+                    <input class="txt_add" type="text" ng-model="title" value={{title}} required>
+                </div>
+                <div class="div-block">
+                    <label class="title-label">Description</label><br>
+                    <input class="txt_add" type="text" ng-model="desc" value={{desc}} required>
+                </div>
+                <div class="div-block">
+                    <label class="title-label">Remark</label><br>
+                    <input class="txt_add" type="text" ng-model="remark" value={{remark}} required>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <button ng-If="upbtn==false" ng-model="btnadd" class="btn-shwall"
+                        ng-click="postdata(title,desc,remark)">Add
+                        Task</button>
+                    <button ng-model="btnupdate" ng-If="upbtn==true" class="btn-shwall"
+                        ng-click="updata(title,desc,remark)">Update
+                        Task</button>
+                </div>
+            </div>
+            <div class="tbl_head">
+                <input class="serch_text" type="text" ng-model="textsearch" placeholder="Search hear....">
+
+            </div>
+            <div ng-if="alltask.length <=0 ">
+                <h1 style="margin-left: 38%; color: red;">No Data Found</h1>
+            </div>
+            <table class="table" border="1px" ng-if="getlogid!==null">
+                <tr style="height: 45px;">
+
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Remarks</th>
+                    <th>Created Date</th>
+                    <th style="width: fit-content;">Action</th>
+                </tr>
+                <ng-container>
+                    <tr style="height: 27px;" ng-repeat="tsk in alltask |filter:textsearch">
+                        <td>{{tsk.title }}</td>
+                        <td>{{tsk.description}}</td>
+                        <td>{{tsk.remark}}</td>
+                        <td>{{tsk.cdate}}</td>
+                        <td style="display: flex; flex-direction: row; justify-content: end;">
+                            <button
+                                style="border-radius: 5px; height: fit-content; width: fit-content; margin-right: 20px;"
+                                ng-click="updtetask(tsk._id,tsk.title,tsk.description,tsk.remark)">
+                                <img src="./images/pencil.png" height="22px" width="28px">
+                            </button>
+                            <button style="border-radius: 5px; height: fit-content; width: fit-content;"
+                                ng-click="deletedata(tsk._id)"><img src="./images/trash.png" height="22px"
+                                    width="28px"></button>
+                        </td>
+                    </tr>
+
+                </ng-container>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

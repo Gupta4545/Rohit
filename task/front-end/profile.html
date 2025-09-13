@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html ng-app="taskapp">
+
+<head>
+    <title>Profile</title>
+    <script src="../Front-end/js/angular.min.js"></script>
+    <script type="text/javascript" src="../Front-end/js/angularroute.js"></script>
+    <script type="text/javascript" src="controllers/maincontroller.js">
+    </script>
+    <style>
+        body {
+            position: fixed;
+            width: 100%;
+            font-family: cursive;
+            background-color: lightsteelblue;
+        }
+
+        .div-profile {
+            height: 360px;
+            width: 560px;
+            display: flex;
+            flex-direction: column;
+            margin-left: 20%;
+            background-color: rgb(206, 211, 211);
+            border-radius: 5px;
+            box-shadow: 10px 15px rgb(197, 197, 138);
+            padding: 10px;
+        }
+
+        .div-indiv {
+            border: solid 2px rgb(67, 43, 43);
+            background-color: rgb(172, 199, 199);
+            height: 190px;
+            font-family: cursive;
+            border-radius: 5px;
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+            width: 430px;
+            padding: 10px;
+        }
+
+        .img-edit {
+            border: none;
+            border-radius: 50%;
+        }
+
+        .div-inner {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+        }
+
+        .togleblock {
+            display: flex;
+            flex-direction: row;
+            margin-top: 12PX;
+        }
+
+        .int-text {
+            width: 123px;
+            border: none;
+            border-radius: 5px;
+            margin-left: 20px;
+        }
+
+        .btn_uptade {
+            height: 28px;
+            width: 90px;
+            margin-left: 34%;
+            margin-top: 25px;
+            background-color: darkgoldenrod;
+            color: black;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .btn_uptade:hover {
+            transform: scale(1.2);
+            background-color: magenta;
+        }
+
+        .prohead {
+            display: flex;
+            flex-direction: row;
+        }
+
+        h2 {
+            margin-left: 10px;
+            margin-top: -1px;
+            font-family: cursive;
+        }
+    </style>
+</head>
+
+<body ng-controller="firstcontroller">
+    <div class="div-profile">
+        <h1>{{userid}}</h1>
+        <div style=" margin-left: 20%; ">
+            <div class="prohead">
+                <img src="images/user.png" height="40px" width="40px">
+                <label for="name">
+                    <h2>{{pname | uppercase}}</h2>
+                </label>
+            </div>
+            <div
+                style="border: solid 2px maroon; margin-bottom: 10px; height: 2px; width: 99%; background-color: maroon;">
+            </div>
+            <form method="POST">
+                <div class="div-indiv">
+                    <div class="div-inner">
+                        <div style="margin-top: 2px;">
+                            <img ng-click="predit(edname,edemail,edcontact,edadd)" class="img-edit"
+                                src="./images/pencil.png" height="24px" width="24px">
+                        </div>
+                        <div class="togleblock" style=" margin-top: 12px;">
+                            <div><label>Name</label></div>
+                            <div>
+                                <label style=" margin-left: 70px; color: red;">{{pname}}</label><br>
+                            </div>
+                            <input class="int-text" ng-if="preditclicked" type="text" name="edname"
+                                ng-model="{{pname}}">
+                        </div>
+
+                    </div>
+                    <div class="togleblock">
+                        <div><label>Email</label></div>
+                        <div>
+                            <label style=" margin-left: 70px; color: red;">{{pemail}}</label><br>
+
+                        </div>
+                        <input class="int-text" ng-if="preditclicked" type="text" name="edemail" ng-model="{{pemail}}">
+                    </div>
+                    <div class="togleblock">
+                        <div>
+                            <label>Contact</label>
+                        </div>
+
+                        <div>
+                            <label style=" margin-left: 57px; color: red;">{{pcont}}</label><br>
+
+                        </div>
+                        <input class="int-text" ng-if="preditclicked" name="edcontact" type="text" ng-model="{{pcont}}">
+                    </div>
+                    <div class="togleblock">
+                        <div>
+                            <label>City/Villege</label>
+                        </div>
+                        <div>
+                            <label style=" margin-left: 47px; color: red;">{{paddress}}</label><br>
+                        </div>
+                        <input class="int-text" ng-if="preditclicked" name="edadd" type="text" ng-model="{{paddress}}">
+                    </div>
+                    <input type="submit" ng-if="preditclicked" ng-click="updateprofile(edname,edemail,edcontact,edadd)"
+                        class="btn_uptade" value="Update" />
+                </div>
+            </form>
+
+
+        </div>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<html>
+
+<head>
+    <title>Login</title>
+    <script src="../js/angular.js"></script>
+    <script src="../js/angularroute.js"></script>
+    <script src="../controllers/maincontroller.js"></script>
+    <style>
+        body {
+            position: fixed;
+            font-family: cursive;
+            background-color: lightsteelblue;
+        }
+
+        .logincontainer {
+            background-color: lightcoral;
+            color: black;
+            height: 320px;
+            width: 400px;
+            margin-left: 35%;
+            border-radius: 8px;
+        }
+
+        h1 {
+            padding-left: 19%;
+            padding-top: 2px;
+        }
+
+        .inp_txt {
+            height: 22px;
+            border-radius: 5px;
+            width: 200px;
+        }
+
+        .btn_login {
+            height: 22px;
+            border-radius: 5px;
+            background-color: rgb(44, 65, 66);
+            color: white;
+            height: 28px;
+            width: 120px;
+        }
+
+        .btn_login:hover {
+            background-color: white;
+            color: black;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+
+<body ng-app="taskapp" controller="firstcontroller">
+    <div class="logincontainer">
+        <h1><b>Task Manager</b></h1>
+        <div style="border: solid 2px black; height: 2px; width: 99%; background-color: black;"></div>
+        <form method="POST">
+            <div style="margin-left: 100px; margin-top: 30px;">
+                <div>
+                    <div><label for="username">Email</label></div>
+                    <input class="inp_txt" type="email" ng-model="uemail" placeholder="User name">
+                </div>
+                <div>
+                    <div><label for="username">Password</label></div>
+                    <input class="inp_txt" type="password" ng-model="pass" placeholder="Password">
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn_login" ng-click="loginvalid(uemail,pass)">Login</button>
+                </div>
+                <div style="display: flex; flex-direction: row;">
+                    <div style="margin-top: 10px;">
+                        <a href="#!register">New User..</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+</body>
+
+</html>
